@@ -4,6 +4,8 @@ import { create } from "zustand";
 import { useAuthUserStore } from "./useAuthStore";
 import { useChatStore } from "./useChatStore";
 
+const BaseApiUrl = import.meta.env.MODE === 'production' ? '/' : 'http://localhost:5001'
+
 export interface SocketStoreProps {
     socket: Socket | null;
     connectSocket: () => void;
@@ -19,7 +21,7 @@ export const useSocketStore = create<SocketStoreProps>((set, get) => ({
 
         if (!authUser || socket?.connected) return;
 
-        const newSocket = io(import.meta.env.VITE_BASE_API_URL, {
+        const newSocket = io(BaseApiUrl, {
             query: { userId: authUser?.id },
         });
 
